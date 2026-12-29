@@ -1,0 +1,36 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Light Heirloom Parchment Palette (aligned with user prototype CSS variables)
+val ParchmentBackground = Color(0xFFF6F3EE)
+val CardWhite = Color(0xFFFFFFFF)
+val LinenSurfaceLow = Color(0xFFF2ECE3)
+val LinenSurfaceContainer = Color(0xFFECE4D8)
+val LinenSurfaceHigh = Color(0xFFE6DDD2)
+val WalnutPrimary = Color(0xFF8B5E3C)
+val WalnutPrimaryDark = Color(0xFF6B462B)
+val RoseSpouseTag = Color(0xFFF7EFE7)
+val DeepRoastInk = Color(0xFF23201D)
+val MutedUmber = Color(0xFF6C645C)
+val SepiaConnector = Color(0xFFCBBBA8)
+val SoftBorder = Color(0xFFE7DFD4)
+val AntiqueGold = Color(0xFFB5854B)
+val SageOlive = Color(0xFF637359)
+val HeirloomCrimson = Color(0xFF9B2C2C)
+val HeirloomCrimsonSoft = Color(0xFFFCEAEA)
+
+// Dark Espresso Album Palette
+val EspressoBackground = Color(0xFF1A1613)
+val EspressoSurfaceLow = Color(0xFF221D19)
+val EspressoCard = Color(0xFF29231E)
+val EspressoSurfaceHigh = Color(0xFF342C25)
+val BrassAccent = Color(0xFFD9AE7E)
+val BrassContainer = Color(0xFF473322)
+val CreamText = Color(0xFFF4EDE4)
+val WarmTaupeText = Color(0xFFC2B5A7)
+val DarkConnector = Color(0xFF6A5B4C)
+val DarkBorder = Color(0xFF3D342C)
+val SoftSageDark = Color(0xFF9CB08E)
+val SoftCrimsonDark = Color(0xFFE58C8C)
+val DarkCrimsonContainer = Color(0xFF4E2323)

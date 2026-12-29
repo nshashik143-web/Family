@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "FamilyMember": {
+      "title": "Family Member",
+      "description": "A person node in the user's heirloom family tree album, including portrait data, relationships, and memories.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching request.auth.uid (immutable)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Full display name of the family member (1..100 characters)."
+        },
+        "years": {
+          "type": "string",
+          "description": "Optional lifespan or birth year label such as 1945–2018 (max 60 characters)."
+        },
+        "spouse": {
+          "type": "string",
+          "description": "Optional spouse or partner name (max 100 characters)."
+        },
+        "parentId": {
+          "type": "string",
+          "description": "Document ID of the parent FamilyMember, or empty string for a top-level root member."
+        },
+        "photoDataUrl": {
+          "type": "string",
+          "description": "Optional compressed JPEG data URL (data:image/jpeg;base64,...) or empty string (max 300000 chars)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional story, biography, or treasured memories (max 2000 characters)."
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Deterministic display order among siblings (0..1000000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned creation timestamp written with FieldValue.serverTimestamp() (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned last modified timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "name", "sortOrder", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/FamilyMember" },
+      "description": "User-isolated family tree member documents belonging to the authenticated owner."
+    }
+  }
+}

@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidMember(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.name is string &&
+             data.name.size() >= 1 &&
+             data.name.size() <= 100 &&
+             (!('years' in data) || (data.years is string && data.years.size() <= 60)) &&
+             (!('spouse' in data) || (data.spouse is string && data.spouse.size() <= 100)) &&
+             (!('parentId' in data) || (
+               data.parentId is string &&
+               data.parentId.size() <= 128 &&
+               (data.parentId.size() == 0 || data.parentId.matches('^[a-zA-Z0-9_\\-]+$'))
+             )) &&
+             (!('photoDataUrl' in data) || (data.photoDataUrl is string && data.photoDataUrl.size() <= 300000)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000)) &&
+             data.sortOrder is int &&
+             data.sortOrder >= 0 &&
+             data.sortOrder <= 1000000 &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/members/{memberId} {
+      allow get: if isOwner(userId) && isValidId(memberId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(memberId) &&
+                       incoming().keys().hasAll(['userId', 'name', 'sortOrder', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'name', 'years', 'spouse', 'parentId', 'photoDataUrl', 'notes', 'sortOrder', 'createdAt', 'updatedAt']) &&
+                       isValidMember(incoming());
+
+      allow update: if isValidMember(incoming()) &&
+                       isOwner(userId) &&
+                       isValidId(memberId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'years', 'spouse', 'parentId', 'photoDataUrl', 'notes', 'sortOrder', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(memberId);
+    }
+  }
+}

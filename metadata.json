@@ -1,0 +1,6 @@
+{
+  "name": "Family Tree",
+  "description": "An heirloom family tree album with photos, stories, cloud sync, and JSON export/import.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
